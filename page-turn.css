@@ -1,0 +1,111 @@
+.cover img {
+  animation: none;
+}
+
+.page-turn {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  z-index: 3;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.spread {
+  perspective: 1800px;
+}
+
+.page-turn-forward {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.page-turn-backward {
+  left: 0;
+  transform-origin: right center;
+}
+
+.page-turn.turning.page-turn-forward {
+  animation: turn-forward 900ms cubic-bezier(.45,.04,.24,1) forwards;
+}
+
+.page-turn.turning.page-turn-backward {
+  animation: turn-backward 900ms cubic-bezier(.45,.04,.24,1) forwards;
+}
+
+.page-turn-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff4ec url("assets/paper.png") center/cover;
+  box-shadow: inset 0 0 18px #68402c22;
+  backface-visibility: hidden;
+}
+
+.page-turn-face::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #44221b20, transparent 22%, transparent 78%, #44221b1a);
+  content: "";
+  pointer-events: none;
+}
+
+.page-turn-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes turn-forward {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes turn-backward {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(180deg); }
+}
+
+@media (max-width: 799px) {
+  .page-turn-mobile {
+    left: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .page-turn-mobile.page-turn-backward {
+    transform-origin: right center;
+  }
+
+  .turn-page-pair {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    gap: 8px;
+  }
+
+  .turn-memory {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 50%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .turn-memory .memory {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-turn.turning {
+    animation-duration: 1ms;
+  }
+}
