@@ -6,7 +6,7 @@ const pages = [
   [{ p: [4], v: 3, c: 'dù seo thì anh vẫn yêuuu em' }, { p: [5], v: 4 }],
   [{ p: [6, 7], v: 5 }, { p: [8, 9], v: 6 }],
   [{ p: [10, 11], v: 7 }, { p: [12], v: 8 }],
-  [{ p: [13, 14], v: 10 }, { p: [15], v: 11 }]
+  [{ p: [13, 14], v: 9 }, { p: [15], v: 10 }]
 ];
 const records = window.recordings || {};
 let page = 0;

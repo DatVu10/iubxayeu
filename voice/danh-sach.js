@@ -7,7 +7,7 @@ window.recordings = {
   6: "Đường Số 3 6.m4a",
   7: "Đường Số 3 7.m4a",
   8: "Đường Số 3 8.m4a",
-  10: "Đường Số 3 10.m4a",
-  11: "Đường Số 3 11.m4a"
+  9: "Đường Số 3 10.m4a",
+  10: "Đường Số 3 11.m4a"
 };
 
