@@ -9,6 +9,27 @@ const pages = [
   [{ p: [13, 14], v: 9 }, { p: [15], v: 10 }]
 ];
 const records = window.recordings || {};
+const photoViewer = $('.photo-viewer');
+const viewerImage = photoViewer.querySelector('img');
+const zoomButton = $('#zoom-photo');
+
+function togglePhotoZoom() {
+  const zoomed = photoViewer.classList.toggle('zoomed');
+  zoomButton.textContent = zoomed ? 'Thu nhỏ' : 'Phóng to';
+  zoomButton.setAttribute('aria-pressed', String(zoomed));
+}
+
+zoomButton.addEventListener('click', togglePhotoZoom);
+viewerImage.addEventListener('click', togglePhotoZoom);
+$('#close-photo').addEventListener('click', () => photoViewer.close());
+// On older iOS Safari, 100vh may extend behind the address bar.
+if (!CSS.supports('height', '100dvh')) {
+  const updateVisibleHeight = () => {
+    document.documentElement.style.setProperty('--visible-height', window.innerHeight + 'px');
+  };
+  window.addEventListener('resize', updateVisibleHeight);
+  updateVisibleHeight();
+}
 let page = 0;
 let playing = [];
 let isTurning = false;
@@ -33,7 +54,8 @@ function memoryMarkup(group) {
     '<img class="photo ' + (group.p.length === 1 ? 'hero' : '') +
     '" src="assets/' + number + '.png" alt="Ảnh kỷ niệm ' + number + '">'
   ).join('');
-  return '<div class="memory"><div class="photos">' + photos + '</div>' +
+  return '<div class="memory' + (group.c ? ' with-caption' : '') + '"><div class="photos' +
+    (group.p.length === 1 ? ' single-photo' : '') + '">' + photos + '</div>' +
     (group.c ? '<div class="caption">' + group.c + '</div>' : '') +
     voice(group.v) + '</div>';
 }
@@ -82,6 +104,7 @@ function turnPage(direction) {
     (turningBack ? 'page-turn-backward' : 'page-turn-forward') +
     (mobile ? ' page-turn-mobile' : '');
   sheet.setAttribute('aria-hidden', 'true');
+  sheet.inert = true;
 
   if (mobile) {
     spread.forEach((section, index) => renderSection(section, pages[nextPage][index]));
@@ -122,6 +145,16 @@ function turnPage(direction) {
 }
 
 document.addEventListener('click', async event => {
+  const photo = event.target.closest('.spread > section .photo');
+  if (photo && !isTurning && stage.classList.contains('open')) {
+    viewerImage.src = photo.src;
+    viewerImage.alt = photo.alt;
+    photoViewer.classList.remove('zoomed');
+    zoomButton.textContent = 'Phóng to';
+    zoomButton.setAttribute('aria-pressed', 'false');
+    if (typeof photoViewer.showModal === 'function') photoViewer.showModal();
+    return;
+  }
   if (event.target.closest('#cover')) {
     stage.classList.remove('closed');
     stage.classList.add('open');
@@ -190,11 +223,21 @@ function fmt(time) {
   return Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
 }
 
-let startX = 0;
-stage.addEventListener('touchstart', event => startX = event.touches[0].clientX, { passive: true });
-stage.addEventListener('touchend', event => {
-  const distance = event.changedTouches[0].clientX - startX;
-  if (Math.abs(distance) > 55) turnPage(distance < 0 ? 1 : -1);
+let touchStart = null;
+stage.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 && !event.target.closest('button, nav, .voice')
+    ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+    : null;
 }, { passive: true });
+stage.addEventListener('touchend', event => {
+  if (!touchStart) return;
+  const distance = event.changedTouches[0].clientX - touchStart.x;
+  const vertical = event.changedTouches[0].clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(distance) > 55 && Math.abs(distance) > Math.abs(vertical) * 1.5) {
+    turnPage(distance < 0 ? 1 : -1);
+  }
+}, { passive: true });
+stage.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
 draw();

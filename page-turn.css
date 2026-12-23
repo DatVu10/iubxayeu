@@ -109,3 +109,353 @@
     animation-duration: 1ms;
   }
 }
+
+/* Both memories share the height that is actually visible above Safari's toolbar. */
+@media (max-width: 799px) {
+  html, body {
+    width: 100%;
+    margin: 0;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 520px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    background-size: 100% 100%;
+  }
+
+  .inside {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 12px 13px 6px;
+    padding: max(12px, env(safe-area-inset-top)) max(13px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom)) max(13px, env(safe-area-inset-left));
+  }
+
+  header {
+    font-size: clamp(24px, 7vw, 30px);
+    line-height: 1.12;
+  }
+
+  header small {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: .06em;
+  }
+
+  .spread, .turn-page-pair {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .spread section, .turn-memory {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .memory, .turn-memory .memory {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .memory.with-caption {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 4px;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .photos.single-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos .photo {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px 5px 9px;
+    object-fit: contain;
+    transform: rotate(-1deg);
+    box-shadow: 0 2px 5px #68402c30;
+  }
+
+  .photos .photo:nth-child(even) {
+    transform: rotate(1deg);
+  }
+
+  .photos .photo.hero {
+    max-width: 90%;
+    height: 100%;
+    padding: 5px 5px 9px;
+  }
+
+  .caption {
+    margin: 0;
+    font-size: clamp(13px, 3.6vw, 16px);
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .voice {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    align-self: end;
+    justify-self: center;
+    padding: 4px 11px 4px 5px;
+    gap: 9px;
+    min-height: 52px;
+  }
+
+  .play {
+    width: 44px;
+    height: 44px;
+  }
+
+  .meta {
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .wave {
+    height: 17px;
+    width: 100%;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .wave i {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 3px;
+  }
+
+  .inside nav {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 2px 0 0;
+    gap: 18px;
+  }
+
+  .inside nav button {
+    flex: none;
+    width: 48px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font: 600 26px/1 Georgia, serif;
+    touch-action: manipulation;
+  }
+
+  #count {
+    min-width: 120px;
+    text-align: center;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .page-turn-mobile {
+    top: 0;
+    bottom: 0;
+  }
+}
+
+@media (min-width: 800px) {
+  .inside {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+    min-height: 0;
+  }
+
+  .spread section {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .memory {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-content: stretch;
+    gap: 12px;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .memory.with-caption {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 10px;
+  }
+
+  .photos.single-photo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos .photo {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    min-width: 0;
+    object-fit: contain;
+  }
+
+  .photos .photo.hero {
+    max-width: 90%;
+    height: 100%;
+  }
+
+  .voice {
+    justify-self: center;
+  }
+}
+
+.photo {
+  cursor: zoom-in;
+}
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  background: #291520;
+  color: #fffaf1;
+}
+
+.photo-viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.photo-viewer::backdrop {
+  background: #291520;
+}
+
+.photo-viewport {
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.photo-viewport img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.photo-viewer.zoomed .photo-viewport {
+  display: block;
+}
+
+.photo-viewer.zoomed img {
+  width: 160%;
+  height: auto;
+  cursor: zoom-out;
+}
+
+.photo-viewer .viewer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.viewer-controls button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #eabdc0;
+  border-radius: 24px;
+  background: #fffaf1;
+  color: #a9284c;
+  font: 600 14px "Segoe UI", sans-serif;
+}
+
+/* iOS versions without dynamic viewport units use the measured browser height. */
+@supports not (height: 100dvh) {
+  @media (max-width: 799px) {
+    .stage { height: var(--visible-height, 100vh); }
+  }
+}
